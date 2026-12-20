@@ -1,0 +1,32 @@
+/dts-v1/;
+
+/ {
+	interrupt-parent = <0x1>;
+	#address-cells = <0x2>;
+	#size-cells = <0x2>;
+	cpuinfo_hardware = "Unisoc ums512";
+	model = "Unisoc UMS512 SoC";
+	compatible = "sprd,ums512";
+	sprd,sc-id = "ums512 1000 1000";
+	#include "ums512-aliases.dtsi"
+	#include "ums512-soc.dtsi"
+	#include "ums512-audio.dtsi"
+	#include "ums512-misc.dtsi"
+	#include "ums512-audio-2.dtsi"
+	#include "ums512-clocks.dtsi"
+	#include "ums512-misc-2.dtsi"
+	#include "ums512-clocks-2.dtsi"
+	#include "ums512-cpus.dtsi"
+	#include "ums512-misc-3.dtsi"
+	#include "ums512-cpus-2.dtsi"
+	#include "ums512-irq.dtsi"
+	#include "ums512-misc-4.dtsi"
+	#include "ums512-memory.dtsi"
+	#include "ums512-misc-5.dtsi"
+	#include "ums512-chosen.dtsi"
+	#include "ums512-misc-6.dtsi"
+	#include "ums512-memory-2.dtsi"
+	#include "ums512-misc-7.dtsi"
+	#include "ums512-irq-2.dtsi"
+	#include "ums512-misc-8.dtsi"
+};

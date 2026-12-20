@@ -1,0 +1,133 @@
+qos {
+		#address-cells = <0x1>;
+		#size-cells = <0x0>;
+		ranges;
+
+		qos@0 {
+			reg = <0x0>;
+			arqos = [06];
+			awqos = [06];
+			arqos-threshold = [0f];
+			awqos-threshold = [0f];
+			phandle = <0x1a>;
+		};
+
+		qos@1 {
+			reg = <0x1>;
+			awqos-high = [0a];
+			awqos-low = [0a];
+			arqos-high = [0f];
+			arqos-low = [0c];
+			arqos-threshold = [0c];
+			awqos-threshold = [0f];
+			phandle = <0x28>;
+		};
+
+		qos@2 {
+			reg = <0x2>;
+			awqos = [01];
+			arqos-high = [07];
+			arqos-low = [01];
+			phandle = <0x30>;
+		};
+
+		mm {
+
+			qos@0 {
+				reg = <0x0>;
+				arqos = [0a];
+				awqos-high = [0d];
+				awqos-low = [0c];
+				phandle = <0x13>;
+			};
+
+			qos@1 {
+				reg = <0x1>;
+				awqos-high = [07];
+				awqos-low = [06];
+				arqos-high = [07];
+				arqos-low = [06];
+				phandle = <0xa>;
+			};
+
+			qos@2 {
+				reg = <0x2>;
+				awrqos = [01];
+				phandle = <0x10>;
+			};
+
+			qos@3 {
+				reg = <0x3>;
+				arqos = [01];
+				awqos = [01];
+				phandle = <0x15>;
+			};
+
+			qos@4 {
+				reg = <0x4>;
+				arqos-high = [07];
+				arqos-low = [01];
+				awqos = [01];
+				phandle = <0xe>;
+			};
+
+			qos@5 {
+				reg = <0x5>;
+				arqos-threshold = [06];
+				awqos-threshold = [06];
+				phandle = <0x8>;
+			};
+		};
+
+		vdsp {
+
+			qos@0 {
+				reg = <0x0>;
+				arqos-vdsp-msti = [06];
+				arqos-vdsp-mstd = [06];
+				awqos-vdsp-mstd = [06];
+				arqos-vdsp-idma = [01];
+				awqos-vdsp-idma = [01];
+				arqos-vdma = [01];
+				awqos-vdma = [01];
+				arqos-threshold = [0f];
+				awqos-threshold = [0f];
+				phandle = <0x35>;
+			};
+		};
+
+		ap {
+
+			qos0@0 {
+				reg = <0x0>;
+				arqos-ce = [05];
+				awqos-ce = [05];
+				arqos-dma = [05];
+				awqos-dma = [05];
+				phandle = <0x151>;
+			};
+
+			qos@1 {
+				reg = <0x1>;
+				arqos-sdio0 = [05];
+				awqos-sdio0 = [05];
+				arqos-sdio1 = [05];
+				awqos-sdio1 = [05];
+				arqos-sdio2 = [05];
+				awqos-sdio2 = [05];
+				arqos-emmc = [05];
+				awqos-emmc = [05];
+				phandle = <0x152>;
+			};
+
+			qos@2 {
+				reg = <0x2>;
+				arqos-threshold-main = [05];
+				awqos-threshold-main = [05];
+				arqos-threshold-merge = [06];
+				awqos-threshold-merge = [06];
+				phandle = <0x153>;
+			};
+		};
+	};
+

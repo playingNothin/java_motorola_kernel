@@ -1,0 +1,6 @@
+display-subsystem {
+		compatible = "sprd,display-subsystem";
+		ports = <0xd8>;
+		gsp = <0xd9>;
+	};
+

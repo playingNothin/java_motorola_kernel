@@ -1,0 +1,332 @@
+sprd-iq {
+		compatible = "sprd,iq";
+		sprd,region = <0xda>;
+		sprd,mapping-offs = <0x0>;
+	};
+
+sprd-mtty {
+		compatible = "sprd,mtty";
+		sprd,name = "ttyBT";
+	};
+
+sprd-fm {
+		compatible = "sprd,marlin3-fm";
+		sprd,name = "sprd-fm";
+	};
+
+gnss_common_ctl {
+		compatible = "sprd,gnss_common_ctl";
+		sprd,name = "gnss_common_ctl";
+	};
+
+rebootescrow@0 {
+		compatible = "pmem-region";
+		reg = <0x0 0x81ff0000 0x0 0x10000>;
+	};
+
+thermal-zones {
+		phandle = <0x17b>;
+
+		soc-thmzone {
+			polling-delay-passive = <0x64>;
+			polling-delay = <0x3e8>;
+			sustainable-power = <0xbb8>;
+			thermal-sensors = <0xdb 0x11>;
+			phandle = <0x17c>;
+
+			trips {
+
+				trip-point@0 {
+					temperature = <0x11170>;
+					hysteresis = <0x3e8>;
+					type = "passive";
+					phandle = <0x17d>;
+				};
+
+				trip-point@1 {
+					temperature = <0x14c08>;
+					hysteresis = <0x3e8>;
+					type = "passive";
+					phandle = <0xdc>;
+				};
+
+				soc_crit {
+					temperature = <0x1adb0>;
+					hysteresis = <0x7d0>;
+					type = "critical";
+					phandle = <0x17e>;
+				};
+			};
+
+			cooling-maps {
+
+				map0 {
+					trip = <0xdc>;
+					contribution = <0x400>;
+					cooling-device = <0xdd 0xffffffff 0xffffffff>;
+				};
+
+				map1 {
+					trip = <0xdc>;
+					contribution = <0x19a>;
+					cooling-device = <0xde 0xffffffff 0xffffffff>;
+				};
+
+				map2 {
+					trip = <0xdc>;
+					contribution = <0x400>;
+					cooling-device = <0xdf 0xffffffff 0xffffffff>;
+				};
+			};
+		};
+
+		prometheus6-tzone0 {
+			polling-delay-passive = <0x0>;
+			polling-delay = <0x0>;
+			thermal-sensors = <0xe0 0x0>;
+			phandle = <0x17f>;
+		};
+
+		prometheus6-tzone1 {
+			polling-delay-passive = <0x0>;
+			polling-delay = <0x0>;
+			thermal-sensors = <0xe0 0x1>;
+			phandle = <0x180>;
+		};
+
+		prometheus7-thmzone {
+			polling-delay-passive = <0x0>;
+			polling-delay = <0x0>;
+			thermal-sensors = <0xe0 0x2>;
+			phandle = <0x181>;
+		};
+
+		ank0-thmzone {
+			polling-delay-passive = <0x0>;
+			polling-delay = <0x0>;
+			thermal-sensors = <0xe0 0x3>;
+			phandle = <0x182>;
+		};
+
+		ank1-thmzone {
+			polling-delay-passive = <0x0>;
+			polling-delay = <0x0>;
+			thermal-sensors = <0xe0 0x4>;
+			phandle = <0x183>;
+		};
+
+		gpu-thmzone {
+			polling-delay-passive = <0x0>;
+			polling-delay = <0x0>;
+			thermal-sensors = <0xe1 0x0>;
+			phandle = <0x184>;
+		};
+
+		ank2-thmzone {
+			polling-delay-passive = <0x0>;
+			polling-delay = <0x0>;
+			thermal-sensors = <0xe1 0x1>;
+			phandle = <0x185>;
+		};
+
+		ank3-thmzone {
+			polling-delay-passive = <0x0>;
+			polling-delay = <0x0>;
+			thermal-sensors = <0xe1 0x2>;
+			phandle = <0x186>;
+		};
+
+		ank4-thmzone {
+			polling-delay-passive = <0x0>;
+			polling-delay = <0x0>;
+			thermal-sensors = <0xe1 0x3>;
+			phandle = <0x187>;
+		};
+
+		ank5-thmzone {
+			polling-delay-passive = <0x0>;
+			polling-delay = <0x0>;
+			thermal-sensors = <0xe1 0x4>;
+			phandle = <0x188>;
+		};
+
+		cputop-thmzone {
+			polling-delay-passive = <0x0>;
+			polling-delay = <0x0>;
+			thermal-sensors = <0xe1 0x5>;
+			phandle = <0x189>;
+		};
+
+		gpuank2-thmzone {
+			polling-delay-passive = <0x0>;
+			polling-delay = <0x0>;
+			thermal-sensors = <0xe2 0x0>;
+			phandle = <0x18a>;
+		};
+
+		cluster0-thmzone {
+			polling-delay-passive = <0x0>;
+			polling-delay = <0x0>;
+			sustainable-power = <0x7d0>;
+			thermal-sensors = <0xe3 0xf>;
+			phandle = <0x18b>;
+		};
+
+		cluster1-thmzone {
+			polling-delay-passive = <0x0>;
+			polling-delay = <0x0>;
+			sustainable-power = <0x7d0>;
+			thermal-sensors = <0xe4 0x10>;
+			phandle = <0x18c>;
+		};
+
+		osctsen-thmzone {
+			polling-delay-passive = <0x0>;
+			polling-delay = <0x0>;
+			thermal-sensors = <0xe5 0x0>;
+			phandle = <0x18d>;
+		};
+
+		outtsen-thmzone {
+			polling-delay-passive = <0x0>;
+			polling-delay = <0x0>;
+			thermal-sensors = <0xe5 0x1>;
+			phandle = <0x18e>;
+		};
+	};
+
+cooling-devices {
+
+		cluster0-cooling {
+			compatible = "sprd,cluster-cooling";
+			#cooling-cells = <0x2>;
+			sprd,efuse-block7 = <0x7>;
+			sprd,efuse-block15 = <0xf>;
+			sprd,leak-core = <0x2 0x55 0x74d>;
+			sprd,leak-cluster = <0x2 0x55 0x9dc>;
+			sprd,core-temp-scale = <0x12 0xfffffb00 0x1780e 0xfffe136c>;
+			sprd,core-voltage-scale = <0x1e0 0xfffffc4b 0x2e2 0xffffff56>;
+			sprd,cluster-temp-scale = <0x16 0xfffff8e2 0x1d638 0xfff97a5e>;
+			sprd,cluster-voltage-scale = <0x313 0xfffff9a9 0x4cf 0xfffffed9>;
+			sprd,efuse-switch = <0x0>;
+			sprd,hotplug-period = <0xa>;
+			sprd,min-cpufreq = <0x96000>;
+			sprd,min-cpunum = <0x1>;
+			sprd,core-base = <0xf6e>;
+			sprd,cluster-base = <0xf38>;
+			sprd,dynamic-core = <0x39f 0x3e8 0x3e8>;
+			sprd,dynamic-cluster = <0xf6 0x3e8 0x3e8>;
+			sprd,sensor-names = "ank0-thmzone", "ank1-thmzone", "ank2-thmzone", "ank3-thmzone", "ank4-thmzone", "ank5-thmzone";
+			sprd,cii-per-core-tp = <0x19a28 0x186a0 0x17318 0x15f90>;
+			sprd,cii-max-tp-core = <0x15f90>;
+			phandle = <0xdd>;
+		};
+
+		cluster1-cooling {
+			compatible = "sprd,cluster-cooling";
+			#cooling-cells = <0x2>;
+			sprd,efuse-block7 = <0x7>;
+			sprd,efuse-block15 = <0xf>;
+			sprd,leak-core = <0x8 0x55 0x7c0>;
+			sprd,leak-cluster = <0x8 0x55 0x810>;
+			sprd,core-temp-scale = <0x12 0xfffffb1b 0x16c58 0xfffd800d>;
+			sprd,core-voltage-scale = <0x16c 0xfffffd3c 0x23b 0xffffff80>;
+			sprd,cluster-temp-scale = <0x16 0xfffff8e2 0x1d638 0xfff97a5e>;
+			sprd,cluster-voltage-scale = <0x313 0xfffff9a9 0x4cf 0xfffffed9>;
+			sprd,efuse-switch = <0x0>;
+			sprd,hotplug-period = <0xa>;
+			sprd,min-cpufreq = <0x12c000>;
+			sprd,min-cpunum = <0x0>;
+			sprd,core-base = <0x2d20>;
+			sprd,cluster-base = <0xf38>;
+			sprd,dynamic-core = <0x11cc 0x3e8 0x3e8>;
+			sprd,dynamic-cluster = <0xf6 0x3e8 0x3e8>;
+			sprd,sensor-names = "prometheus6-tzone0", "prometheus7-thmzone";
+			sprd,cii-per-core-tp = <0x14c08 0x13880 0x124f8 0x11170>;
+			sprd,cii-max-tp-core = <0x124f8>;
+			phandle = <0xde>;
+		};
+	};
+
+gpu-cooling-devices {
+
+		gpu-cooling0 {
+			compatible = "sprd,mali-power-model";
+			#cooling-cells = <0x2>;
+			sprd,efuse-block7 = <0x7>;
+			sprd,efuse-block15 = <0xf>;
+			sprd,leak-core = <0x2 0x55 0x74d>;
+			sprd,leak-cluster = <0x2 0x55 0x9dc>;
+			sprd,temp-scale = <0x19 0xfffff764 0x2015f 0xfff4b1f8>;
+			sprd,voltage-scale = <0x321 0xfffff950 0x537 0xfffffebc>;
+			sprd,hotplug-period = <0x0>;
+			sprd,core-base = <0x247f>;
+			sprd,cluster-base = <0x3c6>;
+			sprd,dynamic-core = <0x1bee 0x352 0x320>;
+			sprd,dynamic-cluster = <0x17b0 0x300 0x384>;
+			phandle = <0xdf>;
+		};
+	};
+
+isp-dvfs {
+		compatible = "sprd,hwdvfs-isp";
+		status = "okay";
+		operating-points = <0x3e800 0xaae60 0x4b000 0xaae60 0x5dc00 0xb71b0 0x72420 0xb71b0 0x7d000 0xb71b0>;
+		phandle = <0x18f>;
+	};
+
+cpp-dvfs {
+		compatible = "sprd,hwdvfs-cpp";
+		status = "okay";
+		operating-points = <0x12c00 0xaae60 0x1f400 0xaae60 0x3e800 0xaae60 0x5dc00 0xb71b0>;
+		phandle = <0x190>;
+	};
+
+jpg-dvfs {
+		compatible = "sprd,hwdvfs-jpg";
+		status = "okay";
+		operating-points = <0x12c00 0xaae60 0x1f400 0xaae60 0x3e800 0xaae60 0x5dc00 0xb71b0>;
+		phandle = <0x191>;
+	};
+
+fd-dvfs {
+		compatible = "sprd,hwdvfs-fd";
+		status = "okay";
+		operating-points = <0x12c00 0xaae60 0x2ee00 0xaae60 0x4b000 0xaae60 0x5dc00 0xb71b0>;
+		phandle = <0x192>;
+	};
+
+mtx-dvfs {
+		compatible = "sprd,hwdvfs-mtx";
+		status = "okay";
+		operating-points = <0x12c00 0xaae60 0x1f400 0xaae60 0x3e800 0xaae60 0x4b000 0xaae60 0x5dc00 0xb71b0 0x72420 0xb71b0 0x7d000 0xc3500>;
+		phandle = <0x193>;
+	};
+
+dcam-if-dvfs {
+		compatible = "sprd,hwdvfs-dcam-if";
+		status = "okay";
+		operating-points = <0x2ee00 0xaae60 0x3e800 0xaae60 0x4b000 0xaae60 0x5dc00 0xb71b0 0x72420 0xb71b0>;
+		phandle = <0x194>;
+	};
+
+dcam-axi-dvfs {
+		compatible = "sprd,hwdvfs-dcam-axi";
+		status = "okay";
+		operating-points = <0x3e800 0xaae60 0x4b000 0xaae60 0x5dc00 0xb71b0 0x72420 0xb71b0>;
+		phandle = <0x195>;
+	};
+
+mmsys-dvfs {
+		compatible = "sprd,hwdvfs-mmsys";
+		status = "okay";
+		sprd,topdvfs_controller = <0x6d>;
+		phandle = <0x196>;
+	};
+
+autotest {
+		compatible = "sprd,autotest";
+		sprd,pinctrl = <0xe6>;
+		phandle = <0x197>;
+	};
+

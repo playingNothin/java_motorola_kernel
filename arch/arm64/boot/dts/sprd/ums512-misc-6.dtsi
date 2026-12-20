@@ -1,0 +1,71 @@
+dpu-dvfs {
+		compatible = "sprd,hwdvfs-dpu-sharkl5pro";
+		sprd,hw-dfs-en = <0x0>;
+		sprd,work-index-def = <0x4>;
+		sprd,idle-index-def = <0x1>;
+		sprd,freq-upd-delay-en = <0x0>;
+		sprd,freq-upd-hdsk-en = <0x1>;
+		operating-points = <0x25800 0xaae60 0x2ee00 0xaae60 0x3e800 0xaae60 0x4b000 0xaae60 0x5dc00 0xb71b0>;
+		phandle = <0x16d>;
+	};
+
+extcon-gpio {
+		compatible = "linux,extcon-usb-gpio";
+		vbus-gpio = <0x49 0x0 0x0>;
+		phandle = <0x87>;
+	};
+
+vsp-dvfs {
+		compatible = "sprd,hwdvfs-vsp-sharkl5pro";
+		sprd,dvfs-work-freq = <0x16e36000>;
+		sprd,dvfs-idle-freq = <0xf424000>;
+		sprd,dvfs-enable-flag = <0x1>;
+		sprd,freq-upd-delay-en = <0x0>;
+		sprd,freq-upd-hdsk-en = <0x1>;
+		operating-points = <0x3e800 0xaae60 0x4b000 0xaae60 0x5dc00 0xb71b0>;
+		phandle = <0x16e>;
+	};
+
+vdsp-dvfs {
+		compatible = "sprd,hwdvfs-vdsp-sharkl5pro";
+		sprd,hw-dfs-en = <0x0>;
+		sprd,work-index-def = <0x2>;
+		sprd,idle-index-def = <0x1>;
+		sprd,freq-upd-delay-en = <0x0>;
+		sprd,freq-upd-hdsk-en = <0x1>;
+		operating-points = <0x3e800 0xaae60 0x5dc00 0xaae60 0x7d000 0xaae60 0x96000 0xb71b0 0xbb800 0xb71b0 0xe4840 0xc3500>;
+		clock-names = "vdsp_twpll", "vdsp_lpll", "vdsp_isppll";
+		clocks = <0x7 0x0 0x7 0x15 0x7 0x1a>;
+		phandle = <0x16f>;
+	};
+
+firmware {
+
+		android {
+			compatible = "android,firmware";
+
+			vbmeta {
+				compatible = "android,vbmeta";
+				parts = "vbmeta,socko,odmko,boot,dtbo,l_modem,pm_sys,l_ldsp,l_gdsp,l_agdsp,l_cdsp";
+			};
+		};
+	};
+
+ion {
+		compatible = "sprd,ion";
+		#address-cells = <0x1>;
+		#size-cells = <0x0>;
+		phandle = <0x170>;
+	};
+
+scene-frequency {
+		compatible = "sprd,dfs";
+		freq-num = <0x8>;
+		backdoor = <0x74a>;
+		phandle = <0x171>;
+	};
+
+sprd-sensorhub {
+		compatible = "sprd,sharkl5Pro-sensorhub";
+	};
+

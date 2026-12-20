@@ -1,0 +1,105 @@
+audio-sipc {
+		compatible = "sprd,audio_sipc";
+		sprd,mailbox-core = <0x5>;
+	};
+
+audio-mem-mgr {
+		compatible = "sprd,audio-mem-sharkl5", "sprd,audio-mem-sharkl5pro";
+		ddr32-ap-dsp-map-offset = <0x0>;
+		sprd,ddr32-dma = <0x87500000 0x200000>;
+		sprd,ddr32-dspmemdump = <0x87700000 0x80000>;
+		sprd,cmdaddr = <0x87780000 0x400>;
+		sprd,smsg-addr = <0x87780400 0xa10>;
+		sprd,shmaddr-aud-str = <0x87780e10 0x400>;
+		sprd,shmaddr-dsp-vbc = <0x87781210 0x1400>;
+		sprd,shmaddr-nxp = <0x87782610 0x400>;
+		sprd,shmaddr-dsp-smartpa = <0x87782a10 0x1000>;
+		sprd,shmaddr-reg-dump = <0x87783a10 0x400>;
+		sprd,iram-ap-base = <0x33800000>;
+		sprd,iram-dsp-base = <0x1800000>;
+		sprd,offload-addr = <0x33800000 0x5c00>;
+		sprd,normal-captue-linklilst-node1 = <0x33805e00 0x200>;
+		sprd,normal-captue-data = <0x33806000 0x1e00>;
+		sprd,normal-captue-linklilst-node2 = <0x33807e00 0x200>;
+		sprd,audcp-aon-iram = <0xa400 0x1000>;
+		memory-region = <0xb6 0xb7>;
+	};
+
+audio-dsp-dump@0 {
+		compatible = "sprd,audio_dsp_log";
+		sprd-usemem-type = <0x5>;
+		sprd-dst = [01];
+		sprd-channel = [04];
+		sprd-rxblocknum = <0x8>;
+		sprd-rxblocksize = <0x2000>;
+	};
+
+audio-dsp-dump@1 {
+		compatible = "sprd,audio_dsp_pcm";
+		sprd-usemem-type = <0x5>;
+		sprd-dst = [01];
+		sprd-channel = [03];
+		sprd-rxblocknum = <0x8>;
+		sprd-rxblocksize = <0x2000>;
+	};
+
+audio-dsp-dump@2 {
+		compatible = "sprd,audio_dsp_mem";
+		sprd-usemem-type = <0x9>;
+		sprd-usemem-bytes = <0x80000>;
+		sprd-dst = [01];
+		sprd-channel = [05];
+		sprd,dspdumpmem = <0x33000000 0x10000 0xa400 0x1000 0x89300000 0x5f000>;
+	};
+
+audio_pipe_voice {
+		compatible = "sprd,audio_pipe_voice";
+		sprd,writesync = <0x0>;
+		sprd,maxuserwritebufsize = <0x0>;
+		sprd,channel = <0x2>;
+	};
+
+audio_pipe_effect {
+		compatible = "sprd,audio_pipe_effect";
+		sprd,writesync = <0x1>;
+		sprd,maxuserwritebufsize = <0x400>;
+		sprd,channel = <0x8>;
+	};
+
+audio_pipe_voiceproc {
+		compatible = "sprd,audio_pipe_recordproc";
+		sprd,writesync = <0x1>;
+		sprd,maxuserwritebufsize = <0x400>;
+		sprd,channel = <0x9>;
+	};
+
+audio_pipe_bthal {
+		compatible = "sprd,audio_pipe_bthal";
+		sprd,writesync = <0x0>;
+		sprd,maxuserwritebufsize = <0x0>;
+		sprd,channel = <0xb>;
+	};
+
+audiocp_dvfs {
+		compatible = "sprd,sharkl5-audcp-dvfs", "sprd,sharkl5pro-audcp-dvfs";
+		sprd,channel = <0xa>;
+	};
+
+audiocp_boot {
+		compatible = "sprd,sharkl5-audcp-boot", "sprd,sharkl5pro-audcp-boot";
+		syscons = <0x2 0x60 0x2000000 0x2 0x5c 0x1000000 0x2 0xcc 0x80000 0x2 0xb0 0x400 0x2 0xb0 0x200 0x2 0x7a4 0xff 0x2 0xb8 0xff000000 0x2 0x10c 0xff 0x2 0xd4 0xf000 0xb 0x78 0xffff 0xb 0x140 0xffffffff 0xb 0x144 0x1>;
+		syscon-names = "sysshutdown", "coreshutdown", "deepsleep", "corereset", "sysreset", "reset_sel", "sysstatus", "corestatus", "sleepstatus", "bootprotect", "bootvector", "bootaddress_sel";
+	};
+
+apipe-pcm {
+		compatible = "sprd,apipe";
+	};
+
+apipe-cmd-in {
+		compatible = "sprd,apipe";
+	};
+
+apipe-cmd-out {
+		compatible = "sprd,apipe";
+	};
+

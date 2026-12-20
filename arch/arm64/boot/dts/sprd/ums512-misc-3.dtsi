@@ -1,0 +1,12 @@
+power-debug {
+		compatible = "sprd,power-debug-sharkl5pro";
+		sprd,enable = <0x1>;
+		sprd,scan-interval = <0x1e>;
+		sprd,sys-ap-ahb = <0x26>;
+		sprd,sys-ap-apb = <0x20>;
+		sprd,sys-pmu-apb = <0x2>;
+		sprd,sys-aon-apb = <0xb>;
+		sprd,sys-ap-intc = <0xc1 0xc2 0xc3 0xc4 0xc5 0xc6>;
+		phandle = <0x154>;
+	};
+

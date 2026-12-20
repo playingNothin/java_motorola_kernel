@@ -1,0 +1,12 @@
+sprd-fe-dai {
+		compatible = "sprd,fe-dai";
+		#sound-dai-cells = <0x1>;
+		phandle = <0xcf>;
+	};
+
+sprd-routing-pcm {
+		compatible = "sprd,pcm-routing";
+		#sound-dai-cells = <0x0>;
+		phandle = <0xd1>;
+	};
+

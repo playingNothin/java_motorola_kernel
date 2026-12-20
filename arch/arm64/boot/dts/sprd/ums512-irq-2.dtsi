@@ -1,0 +1,7 @@
+interrupt-controller {
+		compatible = "android,CustomIPI";
+		#interrupt-cells = <0x1>;
+		interrupt-controller;
+		phandle = <0xe7>;
+	};
+

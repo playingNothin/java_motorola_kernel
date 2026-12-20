@@ -1,0 +1,120 @@
+ext-26m {
+		compatible = "fixed-clock";
+		#clock-cells = <0x0>;
+		clock-frequency = <0x18cba80>;
+		clock-output-names = "ext-26m";
+		phandle = <0x1e>;
+	};
+
+clk-13m {
+		compatible = "fixed-factor-clock";
+		#clock-cells = <0x0>;
+		clock-mult = <0x1>;
+		clock-div = <0x2>;
+		clocks = <0x1e>;
+		clock-output-names = "clk-13m";
+		phandle = <0x142>;
+	};
+
+clk-6m5 {
+		compatible = "fixed-factor-clock";
+		#clock-cells = <0x0>;
+		clock-mult = <0x1>;
+		clock-div = <0x4>;
+		clocks = <0x1e>;
+		clock-output-names = "clk-6m5";
+		phandle = <0x143>;
+	};
+
+clk-4m3 {
+		compatible = "fixed-factor-clock";
+		#clock-cells = <0x0>;
+		clock-mult = <0x1>;
+		clock-div = <0x6>;
+		clocks = <0x1e>;
+		clock-output-names = "clk-4m3";
+		phandle = <0x144>;
+	};
+
+clk-1m {
+		compatible = "fixed-factor-clock";
+		#clock-cells = <0x0>;
+		clock-mult = <0x1>;
+		clock-div = <0x1a>;
+		clocks = <0x1e>;
+		clock-output-names = "clk-1m";
+		phandle = <0x145>;
+	};
+
+clk-250k {
+		compatible = "fixed-factor-clock";
+		#clock-cells = <0x0>;
+		clock-mult = <0x1>;
+		clock-div = <0x68>;
+		clocks = <0x1e>;
+		clock-output-names = "clk-250k";
+		phandle = <0x146>;
+	};
+
+ext-32k {
+		compatible = "fixed-clock";
+		#clock-cells = <0x0>;
+		clock-frequency = <0x8000>;
+		clock-output-names = "ext-32k";
+		phandle = <0x89>;
+	};
+
+rco-100m {
+		compatible = "fixed-clock";
+		#clock-cells = <0x0>;
+		clock-frequency = <0x5f5e100>;
+		clock-output-names = "rco-100m";
+		phandle = <0xb8>;
+	};
+
+rco-25m {
+		compatible = "fixed-factor-clock";
+		#clock-cells = <0x0>;
+		clock-mult = <0x1>;
+		clock-div = <0x4>;
+		clocks = <0xb8>;
+		clock-output-names = "rco-25m";
+		phandle = <0x147>;
+	};
+
+rco-4m {
+		compatible = "fixed-factor-clock";
+		#clock-cells = <0x0>;
+		clock-mult = <0x1>;
+		clock-div = <0x19>;
+		clocks = <0xb8>;
+		clock-output-names = "rco-4m";
+		phandle = <0x148>;
+	};
+
+rco-2m {
+		compatible = "fixed-factor-clock";
+		#clock-cells = <0x0>;
+		clock-mult = <0x1>;
+		clock-div = <0x32>;
+		clocks = <0xb8>;
+		clock-output-names = "rco-2m";
+		phandle = <0x149>;
+	};
+
+dphy-273m {
+		compatible = "fixed-clock";
+		#clock-cells = <0x0>;
+		clock-frequency = <0x1045a640>;
+		clock-output-names = "dphy-273m";
+		phandle = <0x14a>;
+	};
+
+dphy-204m8 {
+		compatible = "fixed-clock";
+		#clock-cells = <0x0>;
+		clock-frequency = <0xc350000>;
+		clock-output-names = "dphy-204m8";
+		phandle = <0x14b>;
+	};
+

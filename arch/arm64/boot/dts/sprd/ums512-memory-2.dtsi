@@ -1,0 +1,72 @@
+reserved-memory {
+		#address-cells = <0x2>;
+		#size-cells = <0x2>;
+		ranges;
+		phandle = <0x172>;
+
+		ddrbist-mem@80000000 {
+			reg = <0x0 0x80000000 0x0 0x1000>;
+			phandle = <0x173>;
+		};
+
+		rebootescrow@0x81ff0000 {
+			no-map;
+			reg = <0x0 0x81ff0000 0x0 0x10000>;
+		};
+
+		audio-mem@87500000 {
+			reg = <0x0 0x87500000 0x0 0x300000>;
+			phandle = <0xb6>;
+		};
+
+		sipc-mem@87800000 {
+			reg = <0x0 0x87800000 0x0 0x800000>;
+			phandle = <0x174>;
+		};
+
+		sensorhub-mem@88000000 {
+			reg = <0x0 0x88000000 0x0 0x1000000>;
+			phandle = <0x175>;
+		};
+
+		audiodsp-mem@89000000 {
+			reg = <0x0 0x89000000 0x0 0x600000>;
+			phandle = <0xb7>;
+		};
+
+		cp-mem@89600000 {
+			reg = <0x0 0x89600000 0x0 0x4900000>;
+			phandle = <0x176>;
+		};
+
+		iq-mem@90000000 {
+			compatible = "sprd,iq-mem";
+			reg = <0x0 0x90000000 0x0 0x4000000>;
+			phandle = <0xda>;
+		};
+
+		sml-mem@94000000 {
+			reg = <0x0 0x94000000 0x0 0x40000>;
+			phandle = <0x177>;
+		};
+
+		tos-mem@94040000 {
+			reg = <0x0 0x94040000 0x0 0x5fc0000>;
+			phandle = <0x178>;
+		};
+
+		ramoops@fff80000 {
+			compatible = "ramoops";
+			reg = <0x0 0xfff80000 0x0 0x40000>;
+			record-size = <0x8000>;
+			console-size = <0x8000>;
+			pmsg-size = <0x8000>;
+			phandle = <0x179>;
+		};
+
+		debug-mem@100000000 {
+			reg = <0x1 0x0 0x0 0x1000>;
+			phandle = <0x17a>;
+		};
+	};
+
